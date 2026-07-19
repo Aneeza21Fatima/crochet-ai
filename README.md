@@ -9,6 +9,7 @@ The goal is simple: if the dataset has a useful crochet pattern, the app uses it
 - Browse the crochet pattern dataset
 - Search and retrieve similar patterns
 - Generate AI-assisted crochet pattern drafts
+- Save useful AI-generated drafts into the dataset
 - Add new dataset patterns and upload images
 - Store pattern data in JSON
 - Serve crochet images from the local dataset

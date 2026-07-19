@@ -57,6 +57,44 @@ def split_csv(value):
     return [item.strip() for item in value.split(",") if item.strip()]
 
 
+def clean_generated_pattern_for_dataset(generated_pattern):
+    pattern_steps = generated_pattern.get("pattern", [])
+
+    if not isinstance(pattern_steps, list):
+        pattern_steps = [str(pattern_steps)]
+
+    title = str(generated_pattern.get("title", "")).strip()
+
+    if not title or not pattern_steps:
+        return None
+
+    tags = generated_pattern.get("tags", [])
+    if not isinstance(tags, list):
+        tags = []
+
+    category = str(generated_pattern.get("category", "generated")).strip() or "generated"
+    tags.extend(["ai generated", category])
+
+    return {
+        "title": title,
+        "category": category,
+        "difficulty": str(generated_pattern.get("difficulty", "Needs review")).strip() or "Needs review",
+        "hook_size": str(generated_pattern.get("hook_size", "")).strip(),
+        "yarn_weight": str(generated_pattern.get("yarn_weight", "")).strip(),
+        "colors": generated_pattern.get("colors", []),
+        "materials": generated_pattern.get("materials", []),
+        "tags": sorted({str(tag).strip() for tag in tags if str(tag).strip()}),
+        "description": str(generated_pattern.get("description", "")).strip(),
+        "pattern": [str(step).strip() for step in pattern_steps if str(step).strip()],
+        "finished_size": str(generated_pattern.get("finished_size", "")).strip(),
+        "estimated_time": str(generated_pattern.get("estimated_time", "")).strip(),
+        "image": "",
+        "image_prompt": str(generated_pattern.get("image_prompt", "")).strip(),
+        "source": str(generated_pattern.get("ai_provider", "AI generated draft")).strip(),
+        "permission_note": "AI-generated draft. Review, test, and photograph before public dataset release.",
+    }
+
+
 def image_url(pattern):
     image = pattern.get("image", "")
     if image.startswith("images/"):
@@ -216,6 +254,28 @@ def contribute():
         return redirect(url_for("pattern_detail", pattern_id=new_pattern["id"]))
 
     return render_template("contribute.html", error="", form={})
+
+
+@app.route("/generated/save", methods=["POST"])
+def save_generated_pattern():
+    raw_pattern = request.form.get("pattern_json", "")
+
+    try:
+        generated_pattern = json.loads(raw_pattern)
+    except json.JSONDecodeError:
+        abort(400)
+
+    cleaned_pattern = clean_generated_pattern_for_dataset(generated_pattern)
+
+    if cleaned_pattern is None:
+        abort(400)
+
+    patterns = load_patterns()
+    cleaned_pattern["id"] = next_pattern_id(patterns)
+    patterns.append(cleaned_pattern)
+    save_patterns(patterns)
+
+    return redirect(url_for("pattern_detail", pattern_id=cleaned_pattern["id"]))
 
 
 @app.route("/dataset-images/<path:filename>")

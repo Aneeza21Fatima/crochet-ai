@@ -170,6 +170,10 @@ button,
     gap: 16px;
 }
 
+.save-form {
+    margin-top: 18px;
+}
+
 .controls,
 .filters {
     display: grid;

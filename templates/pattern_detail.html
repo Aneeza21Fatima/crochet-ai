@@ -40,6 +40,11 @@
         </ul>
         {% endif %}
 
+        {% if pattern.image_prompt %}
+        <h2>Image prompt</h2>
+        <p class="image-prompt">{{ pattern.image_prompt }}</p>
+        {% endif %}
+
         {% if pattern.source or pattern.permission_note %}
         <h2>Dataset notes</h2>
         {% if pattern.source %}<p><strong>Source:</strong> {{ pattern.source }}</p>{% endif %}

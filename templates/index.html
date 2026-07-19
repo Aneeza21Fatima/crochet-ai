@@ -76,6 +76,10 @@
                     {% if result.ai_status and result.ai_status.llm_error %}
                     <p class="note">Llama 3/Ollama is not connected yet: {{ result.ai_status.llm_error }}</p>
                     {% endif %}
+                    <form class="save-form" action="{{ url_for('save_generated_pattern') }}" method="post">
+                        <input type="hidden" name="pattern_json" value="{{ pattern|tojson|forceescape }}">
+                        <button type="submit">Save to dataset</button>
+                    </form>
                 </div>
             </article>
         {% endif %}
