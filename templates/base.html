@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or "Crochet AI" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('index') }}">Crochet AI</a>
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">Generate</a>
+            <a href="{{ url_for('pattern_list') }}">Dataset</a>
+            <a href="{{ url_for('contribute') }}">Contribute</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

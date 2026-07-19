@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% set title = pattern.title ~ " | Crochet AI" %}
+
+{% block content %}
+<article class="detail-layout">
+    <div>
+        <p class="eyebrow">{{ pattern.category }}</p>
+        <h1>{{ pattern.title }}</h1>
+        <p class="lead">{{ pattern.description }}</p>
+
+        <dl class="meta-grid">
+            <div><dt>Difficulty</dt><dd>{{ pattern.difficulty }}</dd></div>
+            <div><dt>Hook</dt><dd>{{ pattern.hook_size }}</dd></div>
+            <div><dt>Yarn</dt><dd>{{ pattern.yarn_weight }}</dd></div>
+            <div><dt>Finished size</dt><dd>{{ pattern.finished_size }}</dd></div>
+            <div><dt>Estimated time</dt><dd>{{ pattern.estimated_time }}</dd></div>
+            <div><dt>Colors</dt><dd>{{ pattern.colors|join(", ") }}</dd></div>
+        </dl>
+
+        <h2>Materials</h2>
+        <ul class="chips">
+            {% for material in pattern.materials %}
+            <li>{{ material }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Pattern</h2>
+        <ol class="steps">
+            {% for step in pattern.pattern %}
+            <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+
+        {% if pattern.tags %}
+        <h2>Tags</h2>
+        <ul class="chips">
+            {% for tag in pattern.tags if tag %}
+            <li>{{ tag }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if pattern.source or pattern.permission_note %}
+        <h2>Dataset notes</h2>
+        {% if pattern.source %}<p><strong>Source:</strong> {{ pattern.source }}</p>{% endif %}
+        {% if pattern.permission_note %}<p><strong>Permission:</strong> {{ pattern.permission_note }}</p>{% endif %}
+        {% endif %}
+    </div>
+
+    {% if image_url(pattern) %}
+    <aside class="detail-image">
+        <img src="{{ image_url(pattern) }}" alt="{{ pattern.title }}">
+    </aside>
+    {% endif %}
+</article>
+{% endblock %}

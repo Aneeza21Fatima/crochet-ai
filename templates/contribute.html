@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set title = "Contribute | Crochet AI" %}
+
+{% block content %}
+<section class="page-header">
+    <p class="eyebrow">Grow the dataset</p>
+    <h1>Add crochet pattern</h1>
+</section>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form class="contribute-form" method="post" enctype="multipart/form-data">
+    <div class="form-grid">
+        <label>Title<input name="title" value="{{ form.get('title', '') }}" required></label>
+        <label>Category<input name="category" value="{{ form.get('category', '') }}"></label>
+        <label>Difficulty<input name="difficulty" value="{{ form.get('difficulty', '') }}" placeholder="Beginner"></label>
+        <label>Hook size<input name="hook_size" value="{{ form.get('hook_size', '') }}" placeholder="3.5mm"></label>
+        <label>Yarn weight<input name="yarn_weight" value="{{ form.get('yarn_weight', '') }}" placeholder="4 ply thin"></label>
+        <label>Finished size<input name="finished_size" value="{{ form.get('finished_size', '') }}"></label>
+        <label>Estimated time<input name="estimated_time" value="{{ form.get('estimated_time', '') }}"></label>
+        <label>Colors<input name="colors" value="{{ form.get('colors', '') }}" placeholder="red, white"></label>
+        <label>Materials<input name="materials" value="{{ form.get('materials', '') }}" placeholder="yarn, hook, needle"></label>
+        <label>Tags<input name="tags" value="{{ form.get('tags', '') }}" placeholder="flower, coaster"></label>
+    </div>
+
+    <label>Description<textarea name="description" rows="3">{{ form.get('description', '') }}</textarea></label>
+    <label>Pattern steps<textarea name="pattern" rows="8" required placeholder="Write one step per line">{{ form.get('pattern', '') }}</textarea></label>
+
+    <div class="form-grid">
+        <label>Upload image<input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp"></label>
+        <label>Existing image path<input name="image_path" value="{{ form.get('image_path', '') }}" placeholder="images/example.jpeg"></label>
+        <label>Source<input name="source" value="{{ form.get('source', '') }}" placeholder="Original, blog URL, YouTube URL"></label>
+        <label>Permission note<input name="permission_note" value="{{ form.get('permission_note', '') }}" placeholder="Shared with permission"></label>
+    </div>
+
+    <button type="submit">Save pattern</button>
+</form>
+{% endblock %}

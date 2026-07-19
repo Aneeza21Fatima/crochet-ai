@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local app/runtime files
+instance/
+*.log
+*.sqlite
+*.sqlite3
+
+# Generated AI/vector cache files
+*.faiss
+*.index
+embeddings/
+vector_store/
+models/
+
+# Personal academic drafts
+research prposal/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

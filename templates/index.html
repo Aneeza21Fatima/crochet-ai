@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% set title = "Generate | Crochet AI" %}
+
+{% block content %}
+<section class="workbench">
+    <div class="generator">
+        <p class="eyebrow">{{ pattern_count }} dataset patterns</p>
+        <h1>Crochet pattern generator</h1>
+        <form action="{{ url_for('generate') }}" method="post" class="prompt-form">
+            <label for="prompt">What do you want to crochet?</label>
+            <textarea id="prompt" name="prompt" rows="4" placeholder="Example: a small flat sunflower coaster for beginners" required>{{ prompt }}</textarea>
+            <div class="controls">
+                <label>
+                    <span>Mode</span>
+                    <select name="mode">
+                        <option value="auto">Auto</option>
+                        <option value="retrieve">Retrieve existing</option>
+                        <option value="generate">Generate with AI</option>
+                    </select>
+                </label>
+                <button type="submit">Generate</button>
+            </div>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="result-panel">
+        <p class="eyebrow">{{ result.message }}</p>
+
+        {% if result.kind == "retrieved" %}
+            {% for item in result.matches %}
+            {% set pattern = item.pattern %}
+            <article class="pattern-card horizontal">
+                {% if image_url(pattern) %}
+                <img src="{{ image_url(pattern) }}" alt="{{ pattern.title }}">
+                {% endif %}
+                <div>
+                    <p class="score">Score {{ item.score }}</p>
+                    <h2>{{ pattern.title }}</h2>
+                    {% if pattern.get('ai_provider') %}
+                    <p class="score">{{ pattern.get('ai_provider') }}</p>
+                    {% endif %}
+                    <p>{{ pattern.description }}</p>
+                    <a class="text-link" href="{{ url_for('pattern_detail', pattern_id=pattern.id) }}">Open pattern</a>
+                </div>
+            </article>
+            {% endfor %}
+        {% else %}
+            {% set pattern = result.pattern %}
+            <article class="generated-pattern">
+                {% if pattern.reference_image %}
+                <img src="{{ pattern.reference_image }}" alt="Reference crochet image">
+                {% endif %}
+                <div>
+                    <h2>{{ pattern.title }}</h2>
+                    {% if pattern.get('ai_provider') %}
+                    <p class="score">{{ pattern.get('ai_provider') }}</p>
+                    {% endif %}
+                    <p>{{ pattern.description }}</p>
+                    <dl class="meta-grid">
+                        <div><dt>Difficulty</dt><dd>{{ pattern.difficulty }}</dd></div>
+                        <div><dt>Hook</dt><dd>{{ pattern.hook_size }}</dd></div>
+                        <div><dt>Yarn</dt><dd>{{ pattern.yarn_weight }}</dd></div>
+                        <div><dt>Time</dt><dd>{{ pattern.estimated_time }}</dd></div>
+                    </dl>
+                    <ol class="steps">
+                        {% for step in pattern.pattern %}
+                        <li>{{ step }}</li>
+                        {% endfor %}
+                    </ol>
+                    {% if pattern.get('image_prompt') %}
+                    <h3>Image generation prompt</h3>
+                    <p class="image-prompt">{{ pattern.get('image_prompt') }}</p>
+                    {% endif %}
+                    <p class="note">{{ pattern.source_note }}</p>
+                    {% if result.ai_status and result.ai_status.llm_error %}
+                    <p class="note">Llama 3/Ollama is not connected yet: {{ result.ai_status.llm_error }}</p>
+                    {% endif %}
+                </div>
+            </article>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+
+<section class="dataset-strip">
+    <div class="section-heading">
+        <p class="eyebrow">Starting dataset</p>
+        <h2>Recent patterns</h2>
+    </div>
+    <div class="pattern-grid">
+        {% for pattern in patterns %}
+        <a class="pattern-card" href="{{ url_for('pattern_detail', pattern_id=pattern.id) }}">
+            {% if image_url(pattern) %}
+            <img src="{{ image_url(pattern) }}" alt="{{ pattern.title }}">
+            {% endif %}
+            <span>{{ pattern.category }}</span>
+            <h3>{{ pattern.title }}</h3>
+            <p>{{ pattern.difficulty }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set title = "Dataset | Crochet AI" %}
+
+{% block content %}
+<section class="page-header">
+    <p class="eyebrow">{{ patterns|length }} visible patterns</p>
+    <h1>Dataset</h1>
+</section>
+
+<form class="filters" method="get">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search heart, coaster, granny square">
+    <select name="category">
+        <option value="">All categories</option>
+        {% for category in all_categories %}
+        <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+    </select>
+    <select name="difficulty">
+        <option value="">All difficulties</option>
+        {% for difficulty in all_difficulties %}
+        <option value="{{ difficulty }}" {% if difficulty == selected_difficulty %}selected{% endif %}>{{ difficulty }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<section class="pattern-grid page-grid">
+    {% for pattern in patterns %}
+    <a class="pattern-card" href="{{ url_for('pattern_detail', pattern_id=pattern.id) }}">
+        {% if image_url(pattern) %}
+        <img src="{{ image_url(pattern) }}" alt="{{ pattern.title }}">
+        {% endif %}
+        <span>{{ pattern.category }}</span>
+        <h2>{{ pattern.title }}</h2>
+        <p>{{ pattern.description }}</p>
+    </a>
+    {% else %}
+    <p>No patterns matched your filters.</p>
+    {% endfor %}
+</section>
+{% endblock %}

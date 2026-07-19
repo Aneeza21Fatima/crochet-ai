@@ -1,0 +1,484 @@
+[
+    {
+        "id": 1,
+        "title": "flat heart",
+        "category": "shapes",
+        "difficulty": "Beginner",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "red"
+        ],
+        "materials": [
+            "yarn",
+            "3.5mm hook",
+            "needle",
+            "scissors"
+        ],
+        "tags": [
+            "heart",
+            "keychain",
+            "2D heart",
+            "flat heart"
+        ],
+        "description": "flat 2D heart",
+        "pattern": [
+            "make a magic ring",
+            "chain 4, 3tc,3dc,chain 1,1tc,chain 1, 3dc, 3tc, chain 4,slst"
+        ],
+        "finished_size": "small",
+        "estimated_time": "5 minutes",
+        "image": "images/heart.jpeg"
+    },
+    {
+        "id": 2,
+        "title": "Simple Flower",
+        "category": "flat flower",
+        "difficulty": "Beginner",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "red"
+        ],
+        "materials": [
+            "yarn",
+            "3.5mm hook",
+            "needle",
+            "scissors"
+        ],
+        "tags": [
+            "flower",
+            "flat flower",
+            "2D flower",
+            "small flower"
+        ],
+        "description": "5 petal flower",
+        "pattern": [
+            "chain 6,slst into the first chain, this forms a ring",
+            "(chain 4, 3tc,chain 4)x5, this makes the petals"
+        ],
+        "finished_size": "small ",
+        "estimated_time": "10-15 minutes",
+        "image": "images/flower.jpeg"
+    },
+    {
+        "id": 3,
+        "title": "flat Letter A",
+        "category": "alphabet",
+        "difficulty": "Intermediate",
+        "hook_size": "3mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "red"
+        ],
+        "materials": [
+            "yarn",
+            "3mm hook",
+            "needle",
+            "scissors"
+        ],
+        "tags": [
+            "letter A",
+            "alphabet A"
+        ],
+        "description": "Letter A crochet",
+        "pattern": [
+            "step 1: chain 30 ",
+            "step 2: skip 1, 14dc",
+            "step 3: make 5 dc into the next stitch",
+            "step 4: 14dc, chain 2, slst",
+            "step 5: 4 slst, chain 6, slst leaving 4 dc from bottom",
+            "step 6: 2, slst, 6dc, slst leaving 2 stitches "
+        ],
+        "finished_size": "medium ",
+        "estimated_time": "25 min",
+        "image": "images/alphabetA.jpeg"
+    },
+    {
+        "id": 4,
+        "title": "flat letter v",
+        "category": "alphabet",
+        "difficulty": "Beginner",
+        "hook_size": "2.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "light green"
+        ],
+        "materials": [
+            "yarn",
+            "2.5mm hook",
+            "needle",
+            "scissors"
+        ],
+        "tags": [
+            "letter v",
+            "alphabet v crochet"
+        ],
+        "description": "2D V alphabet crochet, letter v crochet",
+        "pattern": [
+            "step 1: make 20 chains",
+            "step2: make 8dc from 3rd chain, 6dc in the same chain, 8dc, chain 2, slst"
+        ],
+        "finished_size": "small",
+        "estimated_time": "20 minutes",
+        "image": "images/alphabetV.jpeg"
+    },
+    {
+        "id": 5,
+        "title": "flat letter S",
+        "category": "Alphabet",
+        "difficulty": "Beginner",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "light purple"
+        ],
+        "materials": [
+            "yarn",
+            "3.5mm hook",
+            "needle",
+            "scissors"
+        ],
+        "tags": [
+            "flat s letter",
+            "alphabet s crochet",
+            "2D letter s"
+        ],
+        "description": "Flat 2d crochet Alphabet S",
+        "pattern": [
+            "step 1: chain 33",
+            "step 2: make 2 dc in 10 chains",
+            "step 3: 1 dc,1 dc, 2 dc together till the end",
+            "step 4: chain 2 slip stitch"
+        ],
+        "finished_size": "medium",
+        "estimated_time": "20 minutes",
+        "image": "images/AlphabetS.jpeg"
+    },
+    {
+        "id": 6,
+        "title": "Flat H letter",
+        "category": "Alphabet",
+        "difficulty": "Intermediate",
+        "hook_size": "3mm hook",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "light pink"
+        ],
+        "materials": [
+            "yarn",
+            "3mm hook",
+            "scisors",
+            "needle"
+        ],
+        "tags": [
+            "Letter H crochet",
+            "alphabet H",
+            "2d H letter"
+        ],
+        "description": "Flat Letter H crochet Pattern ",
+        "pattern": [
+            "step 1: chain 17",
+            "step 2: skip 2 chains 15 dc, chain 2",
+            "step 3: slst in the first stitch, 6 slip stitch",
+            "step 4: chain 13, skip 2 chains, 7 dc,",
+            "step 5: chain 10, skip 2, 8 dc, slst, 2 slst ",
+            "step 6: 4dc, leave 2 stitch and slst"
+        ],
+        "finished_size": "medium",
+        "estimated_time": "25 minutes",
+        "image": "images/alphabetH.jpeg"
+    },
+    {
+        "id": 7,
+        "title": "Daisy granny square",
+        "category": "granny square",
+        "difficulty": "Beginner",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "yellow",
+            "white",
+            "pink"
+        ],
+        "materials": [
+            "yarn",
+            "scissors",
+            "needle",
+            "3.5mm hook"
+        ],
+        "tags": [
+            "daisy flower granny square",
+            "granny square"
+        ],
+        "description": "Daisy Granny Square easy pattern",
+        "pattern": [
+            "r1: into a MR chain 3, 11 dc, slst, use yellow yarn or any colour of your choice {12}",
+            "r2: join the white yarn, chain 3, 2 tc together into the same stitch, chain 2, [3 tc together into the same stitch] x 11, slst",
+            "r3: join pink yarn into the space, chain 3, 2dc into the space, 3dc into next space, (3tc, chain 2, 3tc), [3dc into next 2 space, (3tc, chain 2, 3tc)] x2, slst "
+        ],
+        "finished_size": "medium",
+        "estimated_time": "30 minutes",
+        "image": "images/daisysquare.jpeg"
+    },
+    {
+        "id": 8,
+        "title": "solid granny square ",
+        "category": "granny square",
+        "difficulty": "Beginner",
+        "hook_size": "4mm",
+        "yarn_weight": "3 ply thick",
+        "colors": [
+            "cream"
+        ],
+        "materials": [
+            "yarn",
+            "4mm hook",
+            "scissors",
+            "needle"
+        ],
+        "tags": [
+            "solid granny square",
+            "solid granny square with x pattern"
+        ],
+        "description": "Solid granny square easy pattern",
+        "pattern": [
+            "r1: into a MR, chain 2, make 3 dc, chain 2, make 3dc, chain 2, make 3 dc, chain 2, make 3 dc, chain 2 and slip stitch. each side has 3dc {12}",
+            "r2: chain 2 to start, [(2dc, chain 2, 2dc), 2dc] x 3, slst. each side has 6dc {24}",
+            "r3: chain 2 to start, [(2dc, chain 2, 2dc), 5dc] x 3, slst. each side has 9dc {36}",
+            "r4: chain 2 to start, [(2dc, chain 2, 2dc), 11dc] x 3, slst. each side has 15dc {60}",
+            "r5: chain 2 to start, [(2dc, chain 2, 2dc), 14dc] x 3, slst. each side has 18dc {72}",
+            "r6: chain 2 to start, [(2dc, chain 2, 2dc), 17dc] x 3, slst. each side has 18dc {84}"
+        ],
+        "finished_size": "big",
+        "estimated_time": "45 minutes",
+        "image": "images/solidsquare.jpeg"
+    },
+    {
+        "id": 9,
+        "title": "Simple round flower coaster",
+        "category": "coaster",
+        "difficulty": "Beginner",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "light blue"
+        ],
+        "materials": [
+            "yarn",
+            "scissors",
+            "needle",
+            "3.5mm hook"
+        ],
+        "tags": [
+            "coaster",
+            "simple coaster pattern",
+            "flower coaster",
+            "round coater"
+        ],
+        "description": "Simple round flower coaster",
+        "pattern": [
+            "r1: chain 6, slst into the first stitch, chain 2, 19 dc into the ring, slst to complete the round.",
+            "r2: chain 2, 1dc, (chain 1, 2dc)x 9",
+            "r3: chain 3, (2dc into space, chain 2, 2into space)x10, slst to complete the round.",
+            "r4: (slst into chain 2 space, 6 dc into the next space)x10"
+        ],
+        "finished_size": "small",
+        "estimated_time": "30 minutes",
+        "image": "images/coaster.jpeg"
+    },
+    {
+        "id": 10,
+        "title": "triangle or a half granny square",
+        "category": "granny square",
+        "difficulty": "Intermediate",
+        "hook_size": "4.5mm",
+        "yarn_weight": "4 ply thick",
+        "colors": [
+            "beige",
+            "black",
+            "white"
+        ],
+        "materials": [
+            "yarn",
+            "4.5 mm hook",
+            "scissors",
+            "needle"
+        ],
+        "tags": [
+            "Half granny square",
+            "triangle crochet"
+        ],
+        "description": "half Granny square, triangle shape",
+        "pattern": [
+            "r1: chain 4, slst into first stitch to form a ring, use any yarn colour u like, chain 4(acts as a dc and chain 1), 3dc, chain 2, 3dc, chain 1, 1dc.",
+            "r2: chain 4, turn your work, 3dc into chain 1 space, chain 1, (3dc, chain 2, 3dc,into chain 2 space), chain 1, 3dc into chain 1 space, chain 1, 1dc.",
+            "r3: chain 4, turn your work, (3dc into chain 1 space, chain 1)x2, (3dc, chain 2, 3dc into chain 2 space), (3dc into chain 1 space, chain 1)x2, 1dc.",
+            "r4: chain 4, turn your work, (3dc into chain 1 space, chain 1)x3, (3dc, chain 2, 3dc into chain 2 space), (3dc into chain 1 space, chain 1)x3, 1dc.",
+            "r5: chain 4, turn your work, (3dc into chain 1 space, chain 1)x4, (3dc, chain 2, 3dc into chain 2 space), (3dc into chain 1 space, chain 1)x4, 1dc.",
+            "r6: chain 4, turn your work, (3dc into chain 1 space, chain 1)x5, (3dc, chain 2, 3dc into chain 2 space), (3dc into chain 1 space, chain 1)x5, 1dc.",
+            "r8: chain 4, turn your work, (3dc into chain 1 space, chain 1)x7, (3dc, chain 2, 3dc into chain 2 space), (3dc into chain 1 space, chain 1)x7, 1dc."
+        ],
+        "finished_size": "big",
+        "estimated_time": "45 minutes",
+        "image": "images/halfsquare.jpeg"
+    },
+    {
+        "id": 11,
+        "title": "classic crochet granny square",
+        "category": "granny square",
+        "difficulty": "Beginner",
+        "hook_size": "4.5mm",
+        "yarn_weight": "4 ply thick",
+        "colors": [
+            "beige",
+            "black",
+            "white"
+        ],
+        "materials": [
+            "yarn",
+            "4.5mm hook",
+            "scissors",
+            "needle"
+        ],
+        "tags": [
+            "classic granny square using double crochet",
+            "granny square"
+        ],
+        "description": "Classic granny square, basic granny square pattern",
+        "pattern": [
+            "r1: make a magic ring, chain 2, [3dc, chain 2]x3 slst, use beige colour for first two rows or any colour of your choice",
+            "r2: slst until the chain 2 space, into the chain 2 space [3dc, chain 2, 3dc and chain 1]x3 slst",
+            "r3: join black yarn or any  colour of your choice into chain 2 space, chain 2, [(3dc, chain 2, 3dc and chain 1), 3dc into chain 1 space and chain 1]x3, slst",
+            "r4: join beige colour yarn into the chain 2 space, chain 2, [(3dc, chain 2, 3dc and chain 1), (3dc into chain 1 space and chain 1)x2 ]x3, slst until chain 2 space",
+            "r5: chain 2, [(3dc, chain 2, 3dc and chain 1), (3dc into chain 1 space and chain 1)x3 ]x3, slst",
+            "r6: join white yarn or any  colour of your choice into chain 2 space, [(3dc, chain 2, 3dc and chain 1), (3dc into chain 1 space and chain 1)x4 ]x3, slst until chain 2 space",
+            "r7: chain 2, [(3dc, chain 2, 3dc and chain 1), (3dc into chain 1 space and chain 1)x5 ]x3, slst",
+            "r8: join black yarn or any  colour of your choice into chain 2 space, chain 2, [(3dc, chain 2, 3dc and chain 1), (3dc into chain 1 space and chain 1)x 6]x3, slst"
+        ],
+        "finished_size": "big",
+        "estimated_time": "45 minutes",
+        "image": "images/classicsquare.jpeg"
+    },
+    {
+        "id": 12,
+        "title": "Crochet Star",
+        "category": "shapes",
+        "difficulty": "Beginner",
+        "hook_size": "3mm",
+        "yarn_weight": "4  ply thin",
+        "colors": [
+            "light blue"
+        ],
+        "materials": [
+            "yarn",
+            "3mm hook",
+            "scissors",
+            "needle"
+        ],
+        "tags": [
+            "Star crochet",
+            "pattern for a star"
+        ],
+        "description": "Star pattern ",
+        "pattern": [
+            "r1: chain 1, 10hdc into the ring, slst into the first hdc. {Total 10hdc}",
+            "r2: chain 1, 2hdc into every stitche or in other words make an increase in every stitch",
+            "Slst to end the row {Total 20hdc}",
+            "r3: chain 1, [2hdc into a stitch, 1hdc]x10, slst to end the row. {total 30hdc}",
+            "R4: [slst into the next stitch, 1sc and 1hdc into the next, 1dc and 1tc into the next, 1tc and 1dc into the next, sc and 1hdc into the next, slst into the next] x 5 , chain 1 and cut of the yarn ."
+        ],
+        "finished_size": "medium",
+        "estimated_time": "26 minutes",
+        "image": "images/star.jpeg"
+    },
+    {
+        "id": 13,
+        "title": "small Pointed Star",
+        "category": "shapes",
+        "difficulty": "beginner",
+        "hook_size": "3mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "yellow"
+        ],
+        "materials": [
+            "yarn",
+            "3mm hook",
+            "scissors",
+            "needle"
+        ],
+        "tags": [
+            "crochet pointed star"
+        ],
+        "description": "Crochet small star easy pattern",
+        "pattern": [
+            "r1: chain 6, slst into the first chain to form a ring ",
+            "r2: chain 2, 15 dc into the ring, slst to finish the row.",
+            "r3: [chain 5, 1sc into the 2nd chain from the hook, 1 hdc, 1dc, 1tc into the next stitches, skip 2 stitch, slst into the 3rd stitch.]x5"
+        ],
+        "finished_size": "medium ",
+        "estimated_time": "26 minutes",
+        "image": "images/pointedstar.jpeg"
+    },
+    {
+        "id": 14,
+        "title": "Classic granny square ",
+        "category": "granny square",
+        "difficulty": "Intermediate",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "white and dark pink"
+        ],
+        "materials": [
+            "yarn",
+            "scissors",
+            "needle",
+            "3.5mm hook"
+        ],
+        "tags": [
+            "classic crochet granny square",
+            "pretty pattern"
+        ],
+        "description": "Beautiful classic granny square using double crochet",
+        "pattern": [
+            "r1: use a white colour yarn to make a magic ring, chain 3, 1dc, chain 1, (2dc, chain 1)x7, slst to finish the row",
+            "r2: use pink colour yarn, chain 3 into the chain 1 space, 2dc into the space, chain 2, 3dc into the space, 3dc into the next space, [(3dc, chain 2, 3dc into the space), 3dc into the next space]x3, slst to finish ",
+            "r3: use white yarn, chain 3, 2dc into the space, chain 2, 3dc, 3dc into the next space, 3dc into the next space, [3dc, chain 2,3dc into the next space, (3dc)x2]x3",
+            "r4: 3sc into the chain 2 space, and sc into the stitchs"
+        ],
+        "finished_size": "small",
+        "estimated_time": "30 minutes",
+        "image": "images/classicgranny.jpeg"
+    },
+    {
+        "id": 15,
+        "title": "Snowflake ",
+        "category": "shapes",
+        "difficulty": "Intermediate",
+        "hook_size": "3.5mm hook",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "white"
+        ],
+        "materials": [
+            "yarn",
+            "3.5mm hook"
+        ],
+        "tags": [
+            "christmas",
+            "snowflake",
+            ""
+        ],
+        "description": "Pattern for Snowflake crochet",
+        "pattern": [
+            "r1: make a magic ring, chain 5, (1dc into the magic ring, chain 2)x5, slst into the 3rd chain.",
+            "r2: make a sub stich into the chain 2 space, chain 2, 3dc into that space, chain 2, (4dc into the space, chain 2)x5, slst into the second chain.",
+            "R3: (slst into the 4 dc,\u00a0\u00a0sub stich into the space, chain 3, slst into the space, chain 5, slst into the space, chain 7, slst into the space, chain 5, slst into the space, chain 3, slst into the space, slst into the next 3 stitches)x6"
+        ],
+        "finished_size": "medium",
+        "estimated_time": "20 minutes",
+        "image": "images/snowflake.jpeg"
+    }
+]
