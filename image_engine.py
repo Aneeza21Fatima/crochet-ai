@@ -4,9 +4,9 @@ from importlib.util import find_spec
 from pathlib import Path
 
 
-DEFAULT_DIFFUSION_MODEL = os.getenv("CROCHET_DIFFUSION_MODEL", "runwayml/stable-diffusion-v1-5")
-DEFAULT_IMAGE_STEPS = int(os.getenv("CROCHET_IMAGE_STEPS", "24"))
-DEFAULT_IMAGE_SIZE = int(os.getenv("CROCHET_IMAGE_SIZE", "512"))
+DEFAULT_DIFFUSION_MODEL = os.getenv("CROCHET_DIFFUSION_MODEL", "segmind/tiny-sd")
+DEFAULT_IMAGE_STEPS = int(os.getenv("CROCHET_IMAGE_STEPS", "12"))
+DEFAULT_IMAGE_SIZE = int(os.getenv("CROCHET_IMAGE_SIZE", "256"))
 
 _PIPELINE = None
 _LAST_IMAGE_ERROR = ""

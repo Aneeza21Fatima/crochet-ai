@@ -84,13 +84,29 @@ pip install diffusers accelerate Pillow
 By default, the app uses:
 
 ```text
-runwayml/stable-diffusion-v1-5
+segmind/tiny-sd
 ```
 
-You can use a local model path or another compatible Stable Diffusion model:
+This lighter model is better for laptops with 16 GB RAM and no NVIDIA CUDA GPU. On AMD Radeon graphics in this Windows/PyTorch setup, image generation will usually run on CPU, so expect slower generation and lower image quality than a large GPU model.
+
+Default image settings are intentionally small:
+
+```text
+256 x 256
+12 inference steps
+```
+
+You can use a local model path or another compatible Stable Diffusion model later:
 
 ```powershell
 set CROCHET_DIFFUSION_MODEL=C:\path\to\your\stable-diffusion-model
+```
+
+You can also tune speed/quality:
+
+```powershell
+set CROCHET_IMAGE_SIZE=256
+set CROCHET_IMAGE_STEPS=12
 ```
 
 Generated images are saved into:
