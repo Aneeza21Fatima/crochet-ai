@@ -84,10 +84,10 @@ pip install diffusers accelerate Pillow
 By default, the app uses:
 
 ```text
-segmind/tiny-sd
+dg845/tiny-random-stable-diffusion
 ```
 
-This lighter model is better for laptops with 16 GB RAM and no NVIDIA CUDA GPU. On AMD Radeon graphics in this Windows/PyTorch setup, image generation will usually run on CPU, so expect slower generation and lower image quality than a large GPU model.
+This very small safetensors-based model is better for testing that the diffusion pipeline works on laptops with 16 GB RAM and no NVIDIA CUDA GPU. On AMD Radeon graphics in this Windows/PyTorch setup, image generation will usually run on CPU, so expect slower generation and much lower image quality than a full Stable Diffusion model.
 
 Default image settings are intentionally small:
 

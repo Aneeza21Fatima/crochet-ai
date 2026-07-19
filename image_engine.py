@@ -4,7 +4,10 @@ from importlib.util import find_spec
 from pathlib import Path
 
 
-DEFAULT_DIFFUSION_MODEL = os.getenv("CROCHET_DIFFUSION_MODEL", "segmind/tiny-sd")
+os.environ.setdefault("USE_TF", "0")
+os.environ.setdefault("TRANSFORMERS_NO_TF", "1")
+
+DEFAULT_DIFFUSION_MODEL = os.getenv("CROCHET_DIFFUSION_MODEL", "dg845/tiny-random-stable-diffusion")
 DEFAULT_IMAGE_STEPS = int(os.getenv("CROCHET_IMAGE_STEPS", "12"))
 DEFAULT_IMAGE_SIZE = int(os.getenv("CROCHET_IMAGE_SIZE", "256"))
 
@@ -87,7 +90,11 @@ def load_pipeline():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.float16 if device == "cuda" else torch.float32
 
-    pipe = StableDiffusionPipeline.from_pretrained(DEFAULT_DIFFUSION_MODEL, torch_dtype=dtype)
+    pipe = StableDiffusionPipeline.from_pretrained(
+        DEFAULT_DIFFUSION_MODEL,
+        torch_dtype=dtype,
+        use_safetensors=True,
+    )
 
     if device == "cuda":
         pipe = pipe.to(device)
