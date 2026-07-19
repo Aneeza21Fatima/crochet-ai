@@ -15,6 +15,7 @@ The goal is simple: if the dataset has a useful crochet pattern, the app uses it
 - Serve crochet images from the local dataset
 - Use FAISS + sentence embeddings for semantic retrieval
 - Use Ollama / Llama 3.2 for local AI generation when available
+- Generate crochet reference images with a diffusion model when configured
 - Fall back safely when a model is unavailable
 
 ## Tech Stack
@@ -70,6 +71,32 @@ You can change the model with:
 
 ```powershell
 set CROCHET_LLM_MODEL=llama3.2:latest
+```
+
+## Optional Diffusion Image Setup
+
+The app includes a diffusion image-generation flow for pattern image prompts. Install the extra packages:
+
+```bash
+pip install diffusers accelerate Pillow
+```
+
+By default, the app uses:
+
+```text
+runwayml/stable-diffusion-v1-5
+```
+
+You can use a local model path or another compatible Stable Diffusion model:
+
+```powershell
+set CROCHET_DIFFUSION_MODEL=C:\path\to\your\stable-diffusion-model
+```
+
+Generated images are saved into:
+
+```text
+dataset/images/generated/
 ```
 
 ## Project Structure

@@ -43,6 +43,13 @@
         {% if pattern.image_prompt %}
         <h2>Image prompt</h2>
         <p class="image-prompt">{{ pattern.image_prompt }}</p>
+        <form class="save-form" action="{{ url_for('generate_image_for_pattern', pattern_id=pattern.id) }}" method="post">
+            <button type="submit">Generate diffusion image</button>
+        </form>
+        {% endif %}
+
+        {% if image_error %}
+        <p class="error">{{ image_error }}</p>
         {% endif %}
 
         {% if pattern.source or pattern.permission_note %}

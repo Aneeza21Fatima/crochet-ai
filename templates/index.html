@@ -48,7 +48,9 @@
         {% else %}
             {% set pattern = result.pattern %}
             <article class="generated-pattern">
-                {% if pattern.reference_image %}
+                {% if pattern.get('generated_image_url') %}
+                <img src="{{ pattern.get('generated_image_url') }}" alt="{{ pattern.title }}">
+                {% elif pattern.reference_image %}
                 <img src="{{ pattern.reference_image }}" alt="Reference crochet image">
                 {% endif %}
                 <div>
@@ -72,6 +74,9 @@
                     <h3>Image generation prompt</h3>
                     <p class="image-prompt">{{ pattern.get('image_prompt') }}</p>
                     {% endif %}
+                    {% if result.get('image_message') %}
+                    <p class="{% if result.get('image_ok') %}success{% else %}error{% endif %}">{{ result.get('image_message') }}</p>
+                    {% endif %}
                     <p class="note">{{ pattern.source_note }}</p>
                     {% if result.ai_status and result.ai_status.llm_error %}
                     <p class="note">Llama 3/Ollama is not connected yet: {{ result.ai_status.llm_error }}</p>
@@ -80,6 +85,12 @@
                         <input type="hidden" name="pattern_json" value="{{ pattern|tojson|forceescape }}">
                         <button type="submit">Save to dataset</button>
                     </form>
+                    {% if pattern.get('image_prompt') %}
+                    <form class="save-form" action="{{ url_for('generate_image_for_generated_pattern') }}" method="post">
+                        <input type="hidden" name="pattern_json" value="{{ pattern|tojson|forceescape }}">
+                        <button type="submit">Generate diffusion image</button>
+                    </form>
+                    {% endif %}
                 </div>
             </article>
         {% endif %}

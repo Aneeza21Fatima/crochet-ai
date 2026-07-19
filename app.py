@@ -14,12 +14,14 @@ from ai_engine import (
     relevant_matches,
     retrieve_patterns,
 )
+from image_engine import diffusion_status, generate_crochet_image
 
 
 BASE_DIR = Path(__file__).resolve().parent
 DATASET_DIR = BASE_DIR / "dataset"
 DATASET_FILE = DATASET_DIR / "patterns.json"
 IMAGE_DIR = DATASET_DIR / "images"
+GENERATED_IMAGE_DIR = IMAGE_DIR / "generated"
 ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
 app = Flask(__name__)
@@ -75,6 +77,10 @@ def clean_generated_pattern_for_dataset(generated_pattern):
     category = str(generated_pattern.get("category", "generated")).strip() or "generated"
     tags.extend(["ai generated", category])
 
+    image_path = str(generated_pattern.get("image", "")).strip()
+    if not image_path.startswith("images/generated/"):
+        image_path = ""
+
     return {
         "title": title,
         "category": category,
@@ -88,7 +94,7 @@ def clean_generated_pattern_for_dataset(generated_pattern):
         "pattern": [str(step).strip() for step in pattern_steps if str(step).strip()],
         "finished_size": str(generated_pattern.get("finished_size", "")).strip(),
         "estimated_time": str(generated_pattern.get("estimated_time", "")).strip(),
-        "image": "",
+        "image": image_path,
         "image_prompt": str(generated_pattern.get("image_prompt", "")).strip(),
         "source": str(generated_pattern.get("ai_provider", "AI generated draft")).strip(),
         "permission_note": "AI-generated draft. Review, test, and photograph before public dataset release.",
@@ -99,6 +105,12 @@ def image_url(pattern):
     image = pattern.get("image", "")
     if image.startswith("images/"):
         return url_for("dataset_image", filename=image.replace("images/", "", 1))
+    return ""
+
+
+def generated_image_url(image_path):
+    if image_path.startswith("images/"):
+        return url_for("dataset_image", filename=image_path.replace("images/", "", 1))
     return ""
 
 
@@ -278,6 +290,65 @@ def save_generated_pattern():
     return redirect(url_for("pattern_detail", pattern_id=cleaned_pattern["id"]))
 
 
+@app.route("/generated/image", methods=["POST"])
+def generate_image_for_generated_pattern():
+    raw_pattern = request.form.get("pattern_json", "")
+
+    try:
+        generated_pattern = json.loads(raw_pattern)
+    except json.JSONDecodeError:
+        abort(400)
+
+    image_prompt = generated_pattern.get("image_prompt", "")
+    title = generated_pattern.get("title", "crochet image")
+    image_result = generate_crochet_image(image_prompt, title, GENERATED_IMAGE_DIR)
+
+    if image_result["ok"]:
+        relative_path = f"images/generated/{image_result['filename']}"
+        generated_pattern["image"] = relative_path
+        generated_pattern["generated_image_url"] = generated_image_url(relative_path)
+        image_message = "Diffusion image generated and attached to this draft."
+    else:
+        image_message = image_result["error"]
+
+    patterns = load_patterns()
+    result = {
+        "kind": "generated",
+        "pattern": generated_pattern,
+        "matches": [],
+        "message": "AI generated pattern",
+        "ai_status": get_ai_status(),
+        "image_status": diffusion_status(),
+        "image_message": image_message,
+        "image_ok": image_result["ok"],
+    }
+
+    return render_template("index.html", patterns=patterns[:6], pattern_count=len(patterns), result=result, prompt="")
+
+
+@app.route("/patterns/<int:pattern_id>/image", methods=["POST"])
+def generate_image_for_pattern(pattern_id):
+    patterns = load_patterns()
+    pattern = next((item for item in patterns if item.get("id") == pattern_id), None)
+
+    if pattern is None:
+        abort(404)
+
+    image_prompt = pattern.get("image_prompt", "")
+    if not image_prompt:
+        image_prompt = f"High quality product photo of a flat handmade crochet {pattern.get('title', 'pattern')}, clearly visible stitches, centered on a plain light background, no text, no watermark."
+
+    image_result = generate_crochet_image(image_prompt, pattern.get("title", "crochet image"), GENERATED_IMAGE_DIR)
+
+    if image_result["ok"]:
+        pattern["image"] = f"images/generated/{image_result['filename']}"
+        pattern["image_prompt"] = image_prompt
+        save_patterns(patterns)
+        return redirect(url_for("pattern_detail", pattern_id=pattern_id))
+
+    return render_template("pattern_detail.html", pattern=pattern, image_error=image_result["error"], image_status=diffusion_status())
+
+
 @app.route("/dataset-images/<path:filename>")
 def dataset_image(filename):
     return send_from_directory(IMAGE_DIR, filename)
@@ -285,7 +356,9 @@ def dataset_image(filename):
 
 @app.route("/ai-status")
 def ai_status():
-    return get_ai_status()
+    status = get_ai_status()
+    status["diffusion"] = diffusion_status()
+    return status
 
 
 if __name__ == "__main__":

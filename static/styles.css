@@ -346,13 +346,20 @@ dd {
     max-width: 980px;
 }
 
-.error {
+.error,
+.success {
     max-width: 980px;
     padding: 12px 14px;
     border: 1px solid #e4a2a2;
     border-radius: 8px;
     color: #8f2525;
     background: #fff1f1;
+}
+
+.success {
+    border-color: #a8caa2;
+    color: #315d32;
+    background: #f0faef;
 }
 
 @media (max-width: 860px) {
