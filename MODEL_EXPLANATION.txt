@@ -1,0 +1,19 @@
+How to Explain the Crochet AI Model
+
+My project is a retrieval-augmented crochet pattern generator. It does not train a new AI model from scratch. First, the user enters a natural-language request such as "make a flat octagon." The system searches the crochet dataset using semantic similarity through FAISS and Sentence-BERT, with TF-IDF and keyword search as fallbacks.
+
+Next, it checks whether the retrieved patterns are actually relevant. If a close pattern exists, it uses that pattern as construction context. The system extracts reusable rules such as corner groups, repeated stitch units, symmetry, and assembly instructions.
+
+For example, if the dataset contains a pentagon and the user asks for an octagon, the system keeps the granny-style corner rule but changes the geometry from five corners to eight corners.
+
+For unfamiliar objects, the system uses Llama 3.2 through Ollama to decompose the object into flat crochet components and create a new draft. Known shapes such as circles, leaves, and polygons use reliable rule-based templates to prevent incorrect constructions.
+
+The generated pattern is only a draft. A human crocheter must test it, upload a photograph, and approve it before it is added to the dataset.
+
+Workflow:
+
+User prompt -> Dataset retrieval -> Relevance check -> Rule extraction -> Adaptation or new generation -> Human testing -> Dataset improvement
+
+Important limitation:
+
+The model does not truly understand physical crochet like an expert. It understands text patterns and construction rules, so human testing remains necessary.
