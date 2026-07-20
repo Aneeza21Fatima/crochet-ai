@@ -16,6 +16,19 @@ DEFAULT_EMBEDDING_MODEL = os.getenv("CROCHET_EMBEDDING_MODEL", "all-MiniLM-L6-v2
 DEFAULT_LLM_MODEL = os.getenv("CROCHET_LLM_MODEL", "llama3.2:latest")
 DEFAULT_OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 
+POLYGON_SIDES = {
+    "triangle": 3,
+    "triangular": 3,
+    "square": 4,
+    "quadrilateral": 4,
+    "pentagon": 5,
+    "hexagon": 6,
+    "heptagon": 7,
+    "octagon": 8,
+    "nonagon": 9,
+    "decagon": 10,
+}
+
 _RAG_CACHE = {}
 _LAST_RAG_BACKEND = "not initialized"
 _LAST_LLM_ERROR = ""
@@ -321,6 +334,12 @@ def generate_ai_pattern(prompt, matches):
         leaf_pattern["image_prompt"] = build_image_prompt(leaf_pattern, prompt)
         return leaf_pattern
 
+    polygon_sides = polygon_sides_for_prompt(prompt)
+    if polygon_sides:
+        polygon_pattern = generate_polygon_template(prompt, polygon_sides, matches)
+        polygon_pattern["image_prompt"] = build_image_prompt(polygon_pattern, prompt)
+        return polygon_pattern
+
     llm_pattern = generate_with_ollama(prompt, matches)
     if llm_pattern:
         llm_pattern["image_prompt"] = build_image_prompt(llm_pattern, prompt)
@@ -340,6 +359,60 @@ def is_basic_circle_prompt(prompt):
 def is_basic_leaf_prompt(prompt):
     terms = important_prompt_terms(prompt)
     return terms == {"leaf"} or terms == {"leave"}
+
+
+def polygon_sides_for_prompt(prompt):
+    """Return the requested polygon's side count, if the prompt names one."""
+    terms = tokenize(prompt)
+    for term in terms:
+        if term in POLYGON_SIDES:
+            return POLYGON_SIDES[term]
+    return None
+
+
+def generate_polygon_template(prompt, sides, matches):
+    """Create a flat granny-style polygon with explicit corners and straight sides.
+
+    A polygon cannot be made by putting all stitches into a single ring: that
+    produces a circle. This template makes one corner space per side and adds
+    granny groups between corners so the requested geometry is preserved.
+    """
+    base = matches[0]["pattern"] if matches else {}
+    side_name = next((name for name, count in POLYGON_SIDES.items() if count == sides and name not in {"triangular", "quadrilateral"}), "polygon")
+    title = title_from_prompt(prompt)
+    colors = base.get("colors", ["color of your choice"])
+    hook_size = base.get("hook_size", "3.5mm")
+    yarn_weight = base.get("yarn_weight", "4 ply thin")
+    difficulty = base.get("difficulty", "Beginner")
+    repeated_corners = max(sides - 1, 1)
+
+    steps = [
+        f"Round 1: Ch 4 and sl st to the first chain to form a ring. Ch 3 (counts as the first dc), 2 dc into the ring, ch 2; repeat [3 dc into the ring, ch 2] {repeated_corners} more times. Sl st to the top of the beginning ch-3. You now have exactly {sides} corner spaces.",
+        f"Round 2: Sl st into the next ch-2 corner space. Ch 3, 2 dc, ch 2, 3 dc in the same space to make the first corner. Ch 1, then repeat [3 dc, ch 2, 3 dc in the next corner space, ch 1] {repeated_corners} more times. Sl st to close. Keep one corner group at each of the {sides} corners.",
+        f"Round 3: Sl st to a corner space and work [3 dc, ch 2, 3 dc] in it. Between this corner and the next, work ch 1, 3 dc in the side ch-1 space, ch 1. Repeat the same corner-and-side sequence around all {sides} sides, then sl st to close.",
+        f"Round 4 and later: In every corner space work [3 dc, ch 2, 3 dc]. Along each side, work 3 dc into every ch-1 space, with ch 1 between groups. Repeat for all {sides} sides until the {side_name} reaches the desired size. The corner count must stay at {sides}; only the number of side groups increases.",
+        "Fasten off, weave in the ends, and block lightly so all sides and corners lie flat.",
+        "Important: do not put all stitches into one ring or work evenly around without corner spaces; that would make a circle instead of a polygon.",
+    ]
+
+    reference_note = "A retrieved polygon pattern was used as construction context." if matches else "No close polygon pattern was found, so explicit polygon construction rules were used."
+
+    return {
+        "title": title,
+        "category": "shapes",
+        "difficulty": difficulty,
+        "hook_size": hook_size,
+        "yarn_weight": yarn_weight,
+        "colors": colors,
+        "materials": ["yarn", f"{hook_size} hook" if "hook" not in hook_size.lower() else hook_size, "needle", "scissors"],
+        "description": f"Flat {side_name} crochet applique generated with {sides} explicit corner spaces and straight side sections.",
+        "pattern": steps,
+        "finished_size": base.get("finished_size", "small to medium"),
+        "estimated_time": base.get("estimated_time", "25-40 minutes"),
+        "reference_image": "",
+        "ai_provider": "Polygon construction template",
+        "source_note": f"{reference_note} Review and test the draft before publishing.",
+    }
 
 
 def generate_leaf_template(prompt):
@@ -369,6 +442,84 @@ def generate_leaf_template(prompt):
     }
 
 
+def infer_pattern_rules(pattern):
+    """Extract compact, reusable construction rules from a dataset pattern.
+
+    This is deliberately a rule summary rather than hidden chain-of-thought:
+    it gives the language model explicit crochet invariants it can adapt.
+    """
+    identity = " ".join(
+        [
+            pattern.get("title", ""),
+            pattern.get("category", ""),
+            pattern.get("description", ""),
+            " ".join(pattern.get("tags", [])),
+        ]
+    ).lower()
+    steps_text = " ".join(str(step) for step in pattern.get("pattern", []))
+    combined = f"{identity} {steps_text}".lower()
+    rules = []
+
+    shape_sides = polygon_sides_for_prompt(identity)
+    if shape_sides:
+        rules.append(f"polygon invariant: preserve exactly {shape_sides} corner spaces")
+        rules.append("corner grammar: [3 dc, ch 2, 3 dc] in each corner space")
+        rules.append("side grammar: 3-dc groups in chain spaces between corners")
+    elif "magic ring" in combined or "chain 4" in combined or "chain 5" in combined:
+        rules.append("center grammar: begin with a closed chain ring or magic ring")
+
+    if re.search(r"3\s*dc|3dc|3 double crochet", combined):
+        rules.append("repeat unit: groups of three double crochet")
+    if "shell" in combined or "scallop" in combined:
+        rules.append("edge grammar: repeat shell or scallop groups")
+    if "foundation chain" in combined or "mirror" in combined or "other side" in combined:
+        rules.append("symmetry grammar: mirror stitch heights on the return side")
+    if "sew" in combined or "assembly" in combined:
+        rules.append("assembly grammar: make separate flat components and sew them together")
+    if not rules:
+        rules.append("construction grammar: keep the piece flat and express shape changes with explicit rows, rounds, or stitch groups")
+
+    return rules
+
+
+def build_rule_context(prompt, matches):
+    """Describe how retrieved rules should be adapted to the new prompt."""
+    requested_sides = polygon_sides_for_prompt(prompt)
+    context = {
+        "requested_object": prompt,
+        "requested_polygon_sides": requested_sides,
+        "reference_patterns": [
+            {
+                "title": item["pattern"].get("title", ""),
+                "score": item.get("score", 0),
+                "rules": infer_pattern_rules(item["pattern"]),
+            }
+            for item in matches[:2]
+        ],
+        "adaptation_rules": [],
+    }
+
+    if requested_sides:
+        context["adaptation_rules"].extend(
+            [
+                f"Use exactly {requested_sides} corner spaces, even if a retrieved example has a different number.",
+                "Keep one corner group at every corner and add side groups only between corners.",
+                "Reject any draft that uses one evenly worked ring as the main construction for this polygon.",
+            ]
+        )
+    elif matches:
+        context["adaptation_rules"].extend(
+            [
+                "Keep the retrieved pattern's useful stitch grammar, but change colors, size, and components to fit the prompt.",
+                "Do not copy unrelated object names or assembly instructions from the reference.",
+            ]
+        )
+    else:
+        context["adaptation_rules"].append("Invent a construction plan from the object's visible parts and keep every stitch instruction explicit.")
+
+    return context
+
+
 def generate_with_ollama(prompt, matches):
     global _LAST_LLM_ERROR
 
@@ -392,6 +543,7 @@ def generate_with_ollama(prompt, matches):
                 "pattern": pattern.get("pattern", [])[:5],
                 "finished_size": pattern.get("finished_size", ""),
                 "estimated_time": pattern.get("estimated_time", ""),
+                "inferred_rules": infer_pattern_rules(pattern),
             }
         )
 
@@ -405,6 +557,9 @@ def generate_with_ollama(prompt, matches):
     system_prompt = (
         "You are a crochet pattern generator for flat crochet applique designs. "
         f"{dataset_instruction} "
+        "Treat retrieved patterns as examples from which to infer reusable construction rules, not as text to copy blindly. "
+        "First identify the requested shape, components, repeats, corner logic, increases, and assembly method; then adapt those rules to the user's object. "
+        "Preserve geometric invariants such as the number of corners or mirrored sides, and never use a circular formula for a named polygon. "
         "Before writing the pattern, internally identify the object's visible parts and map each part to basic flat crochet construction. "
         f"{CROCHET_CONSTRUCTION_GUIDE} "
         "Return only valid JSON with these keys: title, category, difficulty, hook_size, "
@@ -414,6 +569,7 @@ def generate_with_ollama(prompt, matches):
     user_prompt = (
         f"User prompt: {prompt}\n\n"
         f"Construction hint for this prompt: {construction_hint_for_prompt(prompt)}\n\n"
+        f"Rule abstraction and adaptation plan: {json.dumps(build_rule_context(prompt, matches), indent=2)}\n\n"
         f"Retrieved crochet patterns:\n{json.dumps(context, indent=2)}"
     )
 
@@ -474,6 +630,14 @@ def parse_json_object(text):
 
 def construction_hint_for_prompt(prompt):
     terms = important_prompt_terms(prompt)
+
+    polygon_sides = polygon_sides_for_prompt(prompt)
+    if polygon_sides:
+        return (
+            f"Construct a flat {polygon_sides}-sided granny-style polygon. Make exactly {polygon_sides} "
+            "corner spaces using [3 dc, ch 2, 3 dc], then work 3-dc groups in the chain spaces along "
+            "each straight side. Never put all stitches into one ring, because that creates a circle."
+        )
 
     if {"leaf", "petal", "feather", "wing"}.intersection(terms):
         return "Use a foundation chain, mirror stitch heights on both sides, and add a center vein or outline. Do not use circle rounds."

@@ -10,14 +10,6 @@
             <label for="prompt">What do you want to crochet?</label>
             <textarea id="prompt" name="prompt" rows="4" placeholder="Example: a small flat sunflower coaster for beginners" required>{{ prompt }}</textarea>
             <div class="controls">
-                <label>
-                    <span>Mode</span>
-                    <select name="mode">
-                        <option value="auto">Auto</option>
-                        <option value="retrieve">Retrieve existing</option>
-                        <option value="generate">Generate with AI</option>
-                    </select>
-                </label>
                 <button type="submit">Generate</button>
             </div>
         </form>
@@ -47,11 +39,17 @@
             {% endfor %}
         {% else %}
             {% set pattern = result.pattern %}
-            <article class="generated-pattern">
+            <article class="generated-pattern{% if not pattern.get('generated_image_url') and not pattern.reference_image %} generated-pattern--no-preview{% endif %}">
                 {% if pattern.get('generated_image_url') %}
-                <img src="{{ pattern.get('generated_image_url') }}" alt="{{ pattern.title }}">
+                <figure class="generated-preview">
+                    <img src="{{ pattern.get('generated_image_url') }}" alt="{{ pattern.title }}">
+                    <figcaption>Diffusion preview</figcaption>
+                </figure>
                 {% elif pattern.reference_image %}
-                <img src="{{ pattern.reference_image }}" alt="Reference crochet image">
+                <figure class="generated-preview">
+                    <img src="{{ pattern.reference_image }}" alt="Reference crochet image">
+                    <figcaption>Reference image</figcaption>
+                </figure>
                 {% endif %}
                 <div>
                     <h2>{{ pattern.title }}</h2>
@@ -65,14 +63,16 @@
                         <div><dt>Yarn</dt><dd>{{ pattern.yarn_weight }}</dd></div>
                         <div><dt>Time</dt><dd>{{ pattern.estimated_time }}</dd></div>
                     </dl>
-                    <ol class="steps">
+                    <ol class="steps compact-steps">
                         {% for step in pattern.pattern %}
                         <li>{{ step }}</li>
                         {% endfor %}
                     </ol>
                     {% if pattern.get('image_prompt') %}
-                    <h3>Image generation prompt</h3>
-                    <p class="image-prompt">{{ pattern.get('image_prompt') }}</p>
+                    <details class="prompt-details">
+                        <summary>Image generation prompt</summary>
+                        <p class="image-prompt">{{ pattern.get('image_prompt') }}</p>
+                    </details>
                     {% endif %}
                     {% if result.get('image_message') %}
                     <p class="{% if result.get('image_ok') %}success{% else %}error{% endif %}">{{ result.get('image_message') }}</p>
@@ -81,14 +81,25 @@
                     {% if result.ai_status and result.ai_status.llm_error %}
                     <p class="note">Llama 3/Ollama is not connected yet: {{ result.ai_status.llm_error }}</p>
                     {% endif %}
-                    <form class="save-form" action="{{ url_for('save_generated_pattern') }}" method="post">
+                    <p class="ai-human-note">AI-generated pattern - check “Crocheted/tested” only after a human crocheter has made and verified it.</p>
+                    <form class="save-form dataset-save-form" action="{{ url_for('save_generated_pattern') }}" method="post" enctype="multipart/form-data">
                         <input type="hidden" name="pattern_json" value="{{ pattern|tojson|forceescape }}">
+                        <div class="save-confirmation">
+                            <label class="inline-check">
+                                <input type="checkbox" name="crocheted_tested" value="yes" required>
+                                <span>Crocheted/tested</span>
+                            </label>
+                            <label class="tested-photo-field">
+                                Tested crochet photo (optional)
+                                <input type="file" name="tested_image" accept=".jpg,.jpeg,.png,.webp">
+                            </label>
+                        </div>
                         <button type="submit">Save to dataset</button>
                     </form>
                     {% if pattern.get('image_prompt') %}
                     <form class="save-form" action="{{ url_for('generate_image_for_generated_pattern') }}" method="post">
                         <input type="hidden" name="pattern_json" value="{{ pattern|tojson|forceescape }}">
-                        <button type="submit">Generate diffusion image</button>
+                        <button class="secondary-button" type="submit">Generate diffusion image</button>
                     </form>
                     {% endif %}
                 </div>

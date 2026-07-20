@@ -480,5 +480,232 @@
         "finished_size": "medium",
         "estimated_time": "20 minutes",
         "image": "images/snowflake.jpeg"
+    },
+    {
+        "id": 16,
+        "title": "pentagon ",
+        "category": "shapes",
+        "difficulty": "Intermediate",
+        "hook_size": "4mm",
+        "yarn_weight": "3 ply thick",
+        "colors": [
+            "maroon",
+            "cream",
+            "black"
+        ],
+        "materials": [
+            "yarn",
+            "4mm hook",
+            "needle",
+            "scissors"
+        ],
+        "tags": [
+            "Pentagon shape",
+            "pentagon top",
+            "granny pentagon"
+        ],
+        "description": "pattern for crocheting pentagon ",
+        "pattern": [
+            "r1: use maroon yarn, chain 5, slst into the first stitch, chain 3, into the space make 2dc, chain 2, (make 3dc , chain 2)x4, slst to finish the round. {Total 5 groups of dc}",
+            "r2: slst until u reach the chain 2 soace, chain 3, 2dc into the space, chain 2, 3dc into the same, chain 1, (3dc into the next space, chain 2, 3dc into the same, chain 1)x4. Slst to end the row.",
+            "r3: join cream yarn in chain 2 space, chain 3, 2dc into chain 2 space, chain 2, 3dc, chain 1, 3dc into the next, (3dc into the next space, chain 2, 3dc into the same space, 3dc into the next space)x4",
+            "r4: join black yarn into chain 2 space, (3dc into the space, chain 2, 3dc into the same space, chain 1, 3dc into the next, chain 1,3dc into the next)x5. Slst to end the row.",
+            "Note: (3dc, chain 2, 3dc) in the chain 2 space make up the corner."
+        ],
+        "finished_size": "medium",
+        "estimated_time": "25 minutes",
+        "image": "images/pentagon.jpeg"
+    },
+    {
+        "id": 17,
+        "title": "Farmhouse Granny square",
+        "category": "granny square",
+        "difficulty": "Intermidiate",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "light green"
+        ],
+        "materials": [
+            "yarn",
+            "3.5mm hook",
+            "scissors",
+            "needle"
+        ],
+        "tags": [
+            "yarn",
+            "3.5mm hook",
+            "scissors",
+            "needle"
+        ],
+        "description": "Granny square with x pattern",
+        "pattern": [
+            "r1: chain 4, slst into the first chain, chain 2, 1dc into the circle, chain 2, (2dc together, chain 2)x7, slst to end the round ",
+            "r2: slst into the space, chain 2, 2dc together into the space, chain 2, 2dc together into the same space, chain 2, 3dc into the next space, chain 2, (2dc together into the Next space, chain 2, 2dc together into the same space, 3dc into the next space, chain 2)x3",
+            "Note: [2dc together into the Next space, chain 2, 2dc together into the same space] this forms the corners of the square.",
+            "r3: slst into the chain 2 space, (chain 2, make the corner, 2 dc into next space, 3dc, 2dc into the next space, chain 2)x4",
+            "r4: slst into the chain 2 space, (chain 2, make the corner, 2 dc into next space, 7dc, 2dc into the next space, chain 2)x4, slst to end the row.",
+            "r5: slst into chain 2 space, (chain 2, make the corner, 2 dc into next space, 11dc, 2dc into the next space, chain 2)x4, slst to end the row"
+        ],
+        "finished_size": "medium",
+        "estimated_time": "30 minutes",
+        "image": "images/farmgrannysquare.jpeg"
+    },
+    {
+        "id": 18,
+        "title": "Round flower coaster",
+        "category": "coaster",
+        "difficulty": "Intermidiate",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "black",
+            "green",
+            "pink"
+        ],
+        "materials": [
+            "yarn",
+            "3.5mm hook",
+            "scissors",
+            "needle"
+        ],
+        "tags": [
+            "coaster",
+            "rose petal coaster",
+            "circle coaster"
+        ],
+        "description": "Flower petal coaster",
+        "pattern": [
+            "r1: use black yar or use any colour of your choice, make 12 dc into a magic ring, slst to complete the round. Chain 2 {Total - 12 dc}",
+            "r2: make an increase in every stitch. Note: increase means 2dc into a single stitch. Slst to complete the round {total- 24 dc}",
+            "r3: chain 2, (1dc, increase) repeat until you reach the end of the row. Slst to finish the row. {Total -36 dc }",
+            "r4: chain 2, (2dc, increase) repeat until you reach the end of the row, slst to finish the row. {Total - 48 dc}",
+            "r5: chain 2, (3dc, increase) repeat until you reach the end of the row, slst to finish the row. {Total - 60 dc}",
+            "r6: chain 2, (4dc, increase) repeat until you reach the end of the row, slst to finish the row. {Total - 72 dc}",
+            "r7: chain 2, (5dc, increase) repeat until you reach the end of the row, slst to finish the row. {Total - 84 dc}",
+            "r8: chain 2, (6dc, increase) repeat until you reach the end of the row, slst to finish the row. {Total - 96 dc}",
+            "r9: chain 2, (7dc, increase) repeat until you reach the end of the row, slst to finish the row. {Total - 108 dc}",
+            "r10: chain 2, (8dc, increase) repeat until you reach the end of the row, slst to finish the row. {Total - 120 dc}",
+            "r11: join green colour yarn, chain 5, 1dc into the same stitche, skip 2 stitch, 1dc, chain 2, 1dc into that stitch, repeat this pattern until u reach the end of the row, slst into the 3rd chain to end the row.",
+            "r12: [ join pink colour yarn to the space(not the chain 2 space), chain 2, 4 dc into the chain 2 space, join the loops of the first and last chain to form a puff stitchi, (chain 1, 1sc into the middle of the puff stitch)x3, chain 2, 1sc into the space.] Repeat this petal pattern until u reach the end of the row, slst to finish the row."
+        ],
+        "finished_size": "big",
+        "estimated_time": "1 hour 30 minutes",
+        "image": "images/blackcoaster.jpeg"
+    },
+    {
+        "id": 19,
+        "title": "round bear face",
+        "category": "shapes",
+        "difficulty": "Beginner",
+        "hook_size": "3mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "beige"
+        ],
+        "materials": [
+            "yarn",
+            "3mm hook",
+            "scissors",
+            "needle",
+            "black round eyes"
+        ],
+        "tags": [
+            "bear shape",
+            "easy bear face pattern"
+        ],
+        "description": "Easy crochet pattern for a bear",
+        "pattern": [
+            "r1: make a magic ring, 10hdc into the ring, slst to end the row. {Total 10 hdc}",
+            "r2: chain 1, make an hdc increase in every stitch, slst to end the row. {Total - 20hdc}",
+            "Note : increase means making 2 hdc into the same stitch.",
+            "r3: chain 1, 1 hdc, increase. {total - 30 hdc}, slst to complete the round, skip one stitch and make 5dc into it, skip 1 stitch and make a slst. Make 3 more slst, skip one stitch and make 5dc into it, skip one and slst, chain one to fasten off.",
+            "Lastly, Stick the eyes."
+        ],
+        "finished_size": "small",
+        "estimated_time": "18 minutes",
+        "image": "images/circlebear.jpeg"
+    },
+    {
+        "id": 20,
+        "title": "Sunflower key chain",
+        "category": "Keychains",
+        "difficulty": "Beginner",
+        "hook_size": "3mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "yellow",
+            "brown"
+        ],
+        "materials": [
+            "yarn",
+            "3mm hook",
+            "scissors",
+            "needle",
+            "cotton",
+            "keychain"
+        ],
+        "tags": [
+            "sunflower",
+            "flower"
+        ],
+        "description": "sunflower crochet pattern that can be used to make keychains, bag charm",
+        "pattern": [
+            "r1: use brown yarn to make a magic ring, chain 1, make 6sc into it, slst to end the row {total - 6sc}",
+            "r2: make an increase in every stitch, slst to end the row. {Total - 12 sc}",
+            "Note: increase means 2sc in one stitch",
+            "r3: chain 1, (1sc, 1 increase)x6, slst to end the row. {Total - 18 sc}",
+            "r4: chain 1, (2sc, 1 increase)x6, slst to end the row. {Total - 24 sc}",
+            "Make 2 of these circles,",
+            "join them using yellow yarn, chain 2, (1dc, 1tc, chain 2, 1tc, 1dc) into the same stitch, chain 2 slst into the next stitch. Repeat this pattern to make the sunflower petals and stuff cotton into the two circles."
+        ],
+        "finished_size": "medium",
+        "estimated_time": "30 minutes",
+        "image": "images/20-sunflower-key-chain.jpeg",
+        "source": "",
+        "permission_note": "Contributor confirmed this pattern and image can be added to the dataset.",
+        "pattern_origin": "original",
+        "crocheted_tested": true,
+        "permission_confirmed": true
+    },
+    {
+        "title": "Hexagon",
+        "category": "shapes",
+        "difficulty": "Beginner",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "color of your choice"
+        ],
+        "materials": [
+            "yarn",
+            "3.5mm hook",
+            "needle",
+            "scissors"
+        ],
+        "tags": [
+            "ai generated",
+            "shapes"
+        ],
+        "description": "Flat hexagon crochet applique generated with 6 explicit corner spaces and straight side sections.",
+        "pattern": [
+            "Round 1: Ch 4 and sl st to the first chain to form a ring. Ch 3 (counts as the first dc), 2 dc into the ring, ch 2; repeat [3 dc into the ring, ch 2] 5 more times. Sl st to the top of the beginning ch-3. You now have exactly 6 corner spaces.",
+            "Round 2: Sl st into the next ch-2 corner space. Ch 3, 2 dc, ch 2, 3 dc in the same space to make the first corner. Ch 1, then repeat [3 dc, ch 2, 3 dc in the next corner space, ch 1] 5 more times. Sl st to close. Keep one corner group at each of the 6 corners.",
+            "Round 3: Sl st to a corner space and work [3 dc, ch 2, 3 dc] in it. Between this corner and the next, work ch 1, 3 dc in the side ch-1 space, ch 1. Repeat the same corner-and-side sequence around all 6 sides, then sl st to close.",
+            "Round 4 and later: In every corner space work [3 dc, ch 2, 3 dc]. Along each side, work 3 dc into every ch-1 space, with ch 1 between groups. Repeat for all 6 sides until the hexagon reaches the desired size. The corner count must stay at 6; only the number of side groups increases.",
+            "Fasten off, weave in the ends, and block lightly so all sides and corners lie flat.",
+            "Important: do not put all stitches into one ring or work evenly around without corner spaces; that would make a circle instead of a polygon."
+        ],
+        "finished_size": "small to medium",
+        "estimated_time": "25-40 minutes",
+        "image": "images/generated/21-hexagon-tested.jpeg",
+        "image_prompt": "High quality product photo of a flat handmade crochet shapes inspired by 'hexagon', color of your choice yarn, clearly visible stitches, centered on a plain light background, realistic texture, no hands, no text, no watermark.",
+        "source": "Polygon construction template",
+        "permission_note": "AI-generated draft. Review, test, and photograph before public dataset release.",
+        "verification_note": "This pattern was generated by AI and tested by a human crocheter before being added to the dataset.",
+        "id": 21,
+        "pattern_origin": "ai_generated_tested",
+        "crocheted_tested": true,
+        "image_source": "Human-tested crochet photo uploaded by contributor."
     }
 ]

@@ -8,11 +8,15 @@
 </head>
 <body>
     <header class="topbar">
-        <a class="brand" href="{{ url_for('index') }}">Crochet AI</a>
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-mark">C</span>
+            <span>Crochet AI</span>
+        </a>
         <nav class="nav">
             <a href="{{ url_for('index') }}">Generate</a>
             <a href="{{ url_for('pattern_list') }}">Dataset</a>
             <a href="{{ url_for('contribute') }}">Contribute</a>
+            <a href="{{ url_for('story') }}">Story</a>
         </nav>
     </header>
 

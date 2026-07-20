@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set title = "Story | Crochet AI" %}
+
+{% block content %}
+<section class="story-layout">
+    <div class="story-card">
+        <p class="eyebrow">My crochet journey</p>
+        <h1>From learning crochet to building Crochet AI</h1>
+        <p class="lead">
+            Crochet AI brings together two parts of my life: handmade crochet and computer science.
+        </p>
+        <p>
+            During a year gap from my Master's, I came across crochet reels online and felt curious to try it. My grandma used to knit, so working with yarn already felt familiar in a quiet way. I went to a nearby shop and bought my first crochet supplies: a 3.5 mm hook and a few small Rs. 20 Oswal yarn balls.
+        </p>
+        <p>
+            I started learning from YouTube. At first, I tried making a small flower, but I quickly realized that I needed to learn the basic stitches first. I practiced chains, slip stitches, single crochet, double crochet, granny squares, circles, and joining techniques until my hands became comfortable with the movements.
+        </p>
+        <p>
+            Over time, I made bags, rakhis for my brothers, and many small handmade pieces. What started as a simple interest slowly became a small crochet business that I dream of expanding.
+        </p>
+        <p>
+            As a Computer Science postgraduate student from Mithibai College, Mumbai, I wanted to connect my love for crochet with my interest in Generative AI. This project explores how AI can help crocheters retrieve useful patterns, generate draft flat crochet instructions, and make pattern exploration easier without replacing the creativity of the maker.
+        </p>
+    </div>
+
+    <aside class="story-card story-notes">
+        <img class="story-photo" src="{{ url_for('static', filename='aneeza.jpeg') }}" alt="Aneeza wearing a handmade crochet top and bag">
+        <h2>Project roots</h2>
+        <ul class="steps">
+            <li>Started learning crochet during a year gap from Master's.</li>
+            <li>Learned from YouTube tutorials and repeated basic stitches.</li>
+            <li>Built confidence through granny squares, circles, bags, and rakhis.</li>
+            <li>Turned handmade practice into a small crochet business.</li>
+            <li>Connected crochet with Generative AI for a Computer Science research project.</li>
+        </ul>
+    </aside>
+</section>
+{% endblock %}

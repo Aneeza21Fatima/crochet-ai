@@ -54,8 +54,12 @@
 
         {% if pattern.source or pattern.permission_note %}
         <h2>Dataset notes</h2>
+        {% if pattern.verification_note %}<p class="ai-human-note">{{ pattern.verification_note }}</p>{% endif %}
+        {% if pattern.image_source %}<p><strong>Image:</strong> {{ pattern.image_source }}</p>{% endif %}
         {% if pattern.source %}<p><strong>Source:</strong> {{ pattern.source }}</p>{% endif %}
         {% if pattern.permission_note %}<p><strong>Permission:</strong> {{ pattern.permission_note }}</p>{% endif %}
+        {% if pattern.pattern_origin %}<p><strong>Origin:</strong> {{ pattern.pattern_origin.replace('_', ' ') }}</p>{% endif %}
+        {% if pattern.crocheted_tested is defined %}<p><strong>Crocheted/tested:</strong> {{ "Yes" if pattern.crocheted_tested else "No" }}</p>{% endif %}
         {% endif %}
     </div>
 

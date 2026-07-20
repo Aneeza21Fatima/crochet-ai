@@ -14,8 +14,30 @@
 <form class="contribute-form" method="post" enctype="multipart/form-data">
     <div class="form-grid">
         <label>Title<input name="title" value="{{ form.get('title', '') }}" required></label>
-        <label>Category<input name="category" value="{{ form.get('category', '') }}"></label>
-        <label>Difficulty<input name="difficulty" value="{{ form.get('difficulty', '') }}" placeholder="Beginner"></label>
+        <label>Category
+            <select name="category" required>
+                <option value="">Choose category</option>
+                {% for category in options.categories %}
+                <option value="{{ category }}" {% if form.get('category', '') == category %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Custom category<input name="custom_category" value="{{ form.get('custom_category', '') }}" placeholder="Use only if category is Other"></label>
+        <label>Difficulty
+            <select name="difficulty" required>
+                <option value="">Choose difficulty</option>
+                {% for difficulty in options.difficulties %}
+                <option value="{{ difficulty }}" {% if form.get('difficulty', '') == difficulty %}selected{% endif %}>{{ difficulty }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Pattern origin
+            <select name="pattern_origin" required>
+                {% for origin in options.origins %}
+                <option value="{{ origin.value }}" {% if form.get('pattern_origin', 'original') == origin.value %}selected{% endif %}>{{ origin.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
         <label>Hook size<input name="hook_size" value="{{ form.get('hook_size', '') }}" placeholder="3.5mm"></label>
         <label>Yarn weight<input name="yarn_weight" value="{{ form.get('yarn_weight', '') }}" placeholder="4 ply thin"></label>
         <label>Finished size<input name="finished_size" value="{{ form.get('finished_size', '') }}"></label>
@@ -30,10 +52,19 @@
 
     <div class="form-grid">
         <label>Upload image<input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp"></label>
-        <label>Existing image path<input name="image_path" value="{{ form.get('image_path', '') }}" placeholder="images/example.jpeg"></label>
         <label>Source<input name="source" value="{{ form.get('source', '') }}" placeholder="Original, blog URL, YouTube URL"></label>
-        <label>Permission note<input name="permission_note" value="{{ form.get('permission_note', '') }}" placeholder="Shared with permission"></label>
     </div>
+
+    <label class="checkbox-card">
+        <input type="checkbox" name="permission_confirmed" value="yes" {% if form.get('permission_confirmed') == 'yes' %}checked{% endif %} required>
+        <span>I confirm this pattern and image are original, rewritten in my own words, or shared with permission.</span>
+    </label>
+
+    <label class="checkbox-card">
+        <input type="checkbox" name="crocheted_tested" value="yes" {% if form.get('crocheted_tested') == 'yes' %}checked{% endif %}>
+        <span>I have crocheted/tested this pattern before adding it to the dataset.</span>
+    </label>
+    <p class="note">For AI-generated patterns, this confirmation is required. The dataset should contain patterns that can actually be made.</p>
 
     <button type="submit">Save pattern</button>
 </form>
