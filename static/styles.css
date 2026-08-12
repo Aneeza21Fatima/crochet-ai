@@ -703,10 +703,9 @@ dd {
 }
 
 .story-card p {
-    color: var(--muted);
+    color: #5f565c;
     line-height: 1.7;
 }
-
 .story-notes {
     position: sticky;
     top: 86px;

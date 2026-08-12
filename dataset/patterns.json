@@ -707,5 +707,138 @@
         "pattern_origin": "ai_generated_tested",
         "crocheted_tested": true,
         "image_source": "Human-tested crochet photo uploaded by contributor."
+    },
+    {
+        "id": 22,
+        "title": "small bow",
+        "category": "bows",
+        "difficulty": "Beginner",
+        "hook_size": "3.5mm",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "pink"
+        ],
+        "materials": [
+            "4 ply thin yarn",
+            "scissors",
+            "needle",
+            "3.5mm hook"
+        ],
+        "tags": [
+            "bow"
+        ],
+        "description": "small bow that can be used for keycain, hair clip, etc",
+        "pattern": [
+            "r1: Chain 52, 5 hdc from second chain, 5 slst, 13hdc, 5slst, 13hdc, 5slst, 5hdc.",
+            "r2: chain 1, turn working yarn, repeat r1 but in back loops.",
+            "r3: chain 1, turn working yarn, repeat r2 but in back loops.",
+            "r4: chain 1, turn working yarn, repeat r3 but in back loops.",
+            "Tie the bow together with yarn"
+        ],
+        "finished_size": "small",
+        "estimated_time": "20 minutes",
+        "image": "images/small_bow.jpg"
+    },
+    {
+        "id": 23,
+        "title": "Daisy flower",
+        "category": "flower",
+        "difficulty": "beginner",
+        "hook_size": "3mm ",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "white",
+            "yellow"
+        ],
+        "materials": [
+            "4 ply thin yarn",
+            "scissors",
+            "needle"
+        ],
+        "tags": [
+            "daisy flower",
+            "yellow and white daisy",
+            "daisy keychain"
+        ],
+        "description": "Daisy keychain",
+        "pattern": [
+            "r1: use yellow yarn, make a magic ring, 7sc into it. Slst to end the row.",
+            "r2: make an increase in every stitch (2sc in each stitch), slst to end the row.",
+            "r3: make sc in every stitch, slst to end the row.",
+            "Make one more circle ",
+            "r4: join the 2 Circles with white yarn, (chain 3, 2tc into the next, chain 3, slst into the next)x7, slst to end the row."
+        ],
+        "finished_size": "small",
+        "estimated_time": "20 minutes",
+        "image": "images/diasy_flower.jpeg"
+    },
+    {
+        "id": 24,
+        "title": "Willow granny square",
+        "category": "granny square",
+        "difficulty": "Intermediate",
+        "hook_size": "3.5mm",
+        "yarn_weight": "3 ply thick",
+        "colors": [
+            "cream"
+        ],
+        "materials": [
+            "3 ply thin yarn",
+            "scissors",
+            "3.5 mm hook",
+            "needle"
+        ],
+        "tags": [
+            "Willow granny square",
+            "large granny square"
+        ],
+        "description": "Willow granny square pattern",
+        "pattern": [
+            "chain 4, slst into the first stitch to form a ring",
+            "r1: chain 2, make 15dc into the ring, slst to complete the row.",
+            "r2: turn your work, chain 4(counts as 1 dc and 1 chain), (2dc, chain 1)x15, slst to end the row.",
+            "r3: chain 3, (2dc into the space, 1dc into the next stitch) repeat this pattern. slst to end the row.",
+            "r4: turn your work, chain 6, skip 2 stitch and slst into the next, chain 3, skip 2 stitch and slst into the next, chain 4, skip 2 stitch and slst into the next, chain 3, skip 2 stitch and ",
+            "slst into the next,(chain 5, skip 2 stitch and slst into the next, chain 3, skip 2 stitch and slst into the next, chain 4, skip 2 stitch and slst into the next, chain 3, skip 2 stitch and slst into the next)x3, slst to end the row.",
+            "r5: chain 2, (5dc, chain 2, 5dc) into chain 5 space, this makes the corner, 1 sc into chain 3 space, 7dc into chain 4 space, 1sc into chain 3 space, [(5dc, chain 2, 5dc), 1sc,7dc,1sc]x3, slst to end the row",
+            "r6: turn your work, 1 slst into sc, chain 5, 1sc into the 4th stitch, chain 3, 1dc into the top of sc, chain 4, (1sc, chain 2, 1sc) into the corner, [chain 4, 1dc on top of sc, chain 3, 1sc into the 4th stitch, chain 3, 1dc into the top of sc, chain 4] this makes the side. (1sc, chain 2, 1sc) into the corner. repeat the pattern. slst into the 3rd stitch to end the row.",
+            "r6: chain 2 turn your work, 4 dc into chain 4 space, (3dc, chain 2, 3dc) into the corner, 5dc, into chain 4 space, 3dc into chain 3 space, 3dc into chain 3 space, 5 dc into chain 4 space, repeat this pattern, slst to end the row.",
+            "r7: chain 1, turn your work, 1sc into each stitch"
+        ],
+        "finished_size": "large",
+        "estimated_time": "40 minutes",
+        "image": "images/willow_granny_square.jpeg"
+    },
+    {
+        "id": 25,
+        "title": "two colour granny square",
+        "category": "granny square",
+        "difficulty": "Intermidiate",
+        "hook_size": "3.5 mm hook",
+        "yarn_weight": "4 ply thin",
+        "colors": [
+            "pink",
+            "cream"
+        ],
+        "materials": [
+            "yarn",
+            "scissors",
+            "needle",
+            "3.5 mm hook"
+        ],
+        "tags": [
+            "easy granny square using front post trevel crochet"
+        ],
+        "description": "two colour granny square",
+        "pattern": [
+            "r1: use cream colour yarn for 2 rows. make a magic ring, chain 3, 2 dc, chain 2,(3dc, chain 2)x3, slst into the 3rd chain, slst until u reach the chain 2 space.",
+            "r2: chain 2, 2dc into the chain 2 space, chain 2, 3dc, this forms the corner, (3dc, chain 2, 3dc)x3, slst to end the row, slst into the next stitch and chain 1 to fasten off.",
+            "r3: use pink colour yarn for the next 2 rows, or any colour of your choice, join in the corner, (chain 2, 2dc, chain 2, 3 dc), (1dc, 1 front post tc, 1 dc into the space), (chain 2, 3dc, chain 2, 3 dc), repeat this pattern",
+            "r4: slst until u reach the corner, (chain 2, 2dc, chain 2, 3 dc), 3dc, 3dc, [(3dc, chain 2, 3 dc), 3dc, 3dc]x3, slst to end the row. chain 1 to fasten off",
+            "r5: use cream colour yarn (chain 2, 2dc, chain 2, 3 dc), (1dc, 1 front post tc, 1 dc into the space), 3dc, (1dc, 1 front post tc, 1 dc into the space), [(3dc, chain 2, 3 dc), (1dc, 1 front post tc, 1 dc into the space), 3dc, (1dc, 1 front post tc, 1 dc into the space)]x3, slst to end the row"
+        ],
+        "finished_size": "small",
+        "estimated_time": "35 minutes",
+        "image": "images/two_colour_granny.jpeg"
     }
 ]
